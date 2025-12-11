@@ -1,0 +1,7 @@
+#!name=拦截非CN/COM的QUIC
+#!desc=拦截除 .cn 和 .com 后缀以外的所有 UDP 443 (QUIC) 流量。
+#!author=LoonUser
+#!date=2024-05-22
+
+[Rule]
+AND,((PROTOCOL,UDP),(DEST-PORT,443),(NOT,((DOMAIN-SUFFIX,cn))),(NOT,((DOMAIN-SUFFIX,com)))),REJECT
